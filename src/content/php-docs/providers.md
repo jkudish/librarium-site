@@ -4,13 +4,13 @@ description: Research source names, options, and Laravel-specific retrieval serv
 order: 4
 ---
 
-The shared catalog has 18 research sources: `brave`, `claude`, `exa`, `firecrawl`, `gemini`, `google`, `grok`, `jina`, `kagi`, `keenable`, `openai`, `openrouter`, `parallel`, `perplexity`, `specstream`, `tavily`, `valyu`, and `you`.
+The shared catalog has 19 research sources: `bing`, `brave`, `claude`, `exa`, `firecrawl`, `gemini`, `google`, `grok`, `jina`, `kagi`, `keenable`, `openai`, `openrouter`, `parallel`, `perplexity`, `specstream`, `tavily`, `valyu`, and `you`.
 
 `Librarium::sources()` reports local configured state, variants, options, and offline price hints. A catalog entry is not proof of credentials or current provider access. PHP and JS options and retrieval-service availability differ.
 
 ## Source options
 
-Options select behavior under a source name: Brave answers/search, Gemini grounded/chat, Grok web/X/both, OpenRouter grounded/chat, Parallel turbo/search and processor, Perplexity quick variant/deep effort, SpecStream speed/report depth, Valyu mode/output, You.com answer/research, Google retrieval service/vertical, and OpenAI model/effort. Validate against the shared catalog and local discovery.
+Options select behavior under a source name: Bing results come from Cloro with no options, Brave answers/search, Gemini grounded/chat, Grok web/X/both, OpenRouter grounded/chat, Parallel turbo/search and processor, Perplexity quick variant/deep effort, SpecStream speed/report depth, Valyu mode/output, You.com answer/research, Google retrieval service/vertical, and OpenAI model/effort. Validate against the shared catalog and local discovery.
 
 Deep Exa, Gemini, OpenAI, Parallel, Perplexity, SpecStream, Valyu, and You.com support recovery. Sources without a deep variant are skipped. See [costs and limits](/docs/php/costs-and-limits) before paid research.
 
@@ -18,11 +18,13 @@ Deep Exa, Gemini, OpenAI, Parallel, Perplexity, SpecStream, Valyu, and You.com s
 
 ## AI answer engines chosen by name
 
-ChatGPT (`chatgpt`), Gemini (`gemini-app`), Google AI Mode (`google-ai-mode`), Google AI Overview (`google-ai-overview`), Copilot (`copilot`), and Bing AI Mode (`bing-ai-mode`) return observations of consumer AI answers. Select them by name with `only()` or a saved group at quick depth.
+ChatGPT (`chatgpt`), Gemini (`gemini-app`), Google AI Mode (`google-ai-mode`), Google AI Overview (`google-ai-overview`), Copilot (`copilot`), Bing AI Mode (`bing-ai-mode`), and Meta AI (`meta-ai`) return observations of consumer AI answers. Select them by name with `only()` or a saved group at quick depth.
 
-SearchAPI is the default retrieval service and retrieves every engine except `bing-ai-mode`. DataForSEO retrieves `chatgpt`, `gemini-app`, and `google-ai-mode` with required location/language controls. Cloro retrieves `chatgpt`, `gemini-app`, `google-ai-mode`, `google-ai-overview`, and `bing-ai-mode` (Bing's AI answer page, a different product from Copilot); it does not retrieve `copilot`. An engine the configured service cannot retrieve is skipped with `no_collector`.
+SearchAPI is the default retrieval service and retrieves every engine except `bing-ai-mode` and `meta-ai`. DataForSEO retrieves `chatgpt`, `gemini-app`, and `google-ai-mode` with required location/language controls. Cloro retrieves `chatgpt`, `gemini-app`, `google-ai-mode`, `google-ai-overview`, `bing-ai-mode` (Bing's AI answer page, a different product from Copilot), and `meta-ai`; it does not retrieve `copilot`. An engine the configured service cannot retrieve is skipped with `no_collector`.
 
 DataForSEO and Cloro take a `priority` option: `standard` (default) submits a provider task that supports recovery even at quick depth; `live` makes one synchronous call. Cloro reads `services.cloro.key`, needs an uppercase ISO `country`, observes answers in a logged-out browser session, and deletes finished tasks 24 hours after submission, so a `standard` result not retrieved by then fails. Cloro bills in credits, so results carry `cost.reported: null`; credits charged and extras such as ChatGPT brand entities stay in `$run->evidence()`. Set your plan's credit rate in laravel-ai-pricing for estimates.
+
+Cloro's `chatgpt`, `gemini-app`, `bing-ai-mode`, and `meta-ai` accept a `state` option, a two-letter US state code that requires `country` `US`. When ChatGPT or Meta AI reports the web searches it ran, the result carries them as `search_queries`; the field is absent when the engine ran none. A `standard` task asks Cloro to deliver within the request timeout (1 to 1,440 minutes); a task Cloro drops at that deadline fails with `cloro.task_dropped`. When an engine declines a prompt, Cloro returns `PROMPT_REFUSED` and the Run fails with the non-retryable `cloro.prompt_refused`, so rephrase the prompt instead of retrying. The `bing` research source returns Bing web results through Cloro in one synchronous call.
 
 Configure the retrieval service separately from the source name. Inspect the package reference for exact controls; account availability and paid acceptance are separate from offline support.
 

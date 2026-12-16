@@ -4,15 +4,15 @@ description: Research source names, options, and Laravel-specific retrieval serv
 order: 4
 ---
 
-The shared catalog has 17 research sources: `brave`, `claude`, `exa`, `firecrawl`, `gemini`, `google`, `grok`, `jina`, `kagi`, `keenable`, `openai`, `openrouter`, `parallel`, `perplexity`, `tavily`, `valyu`, and `you`.
+The shared catalog has 18 research sources: `brave`, `claude`, `exa`, `firecrawl`, `gemini`, `google`, `grok`, `jina`, `kagi`, `keenable`, `openai`, `openrouter`, `parallel`, `perplexity`, `specstream`, `tavily`, `valyu`, and `you`.
 
 `Librarium::sources()` reports local configured state, variants, options, and offline price hints. A catalog entry is not proof of credentials or current provider access. PHP and JS options and retrieval-service availability differ.
 
 ## Source options
 
-Options select behavior under a source name: Brave answers/search, Gemini grounded/chat, Grok web/X/both, OpenRouter grounded/chat, Parallel turbo/search and processor, Perplexity quick variant/deep effort, Valyu mode/output, You.com answer/research, Google retrieval service/vertical, and OpenAI model/effort. Validate against the shared catalog and local discovery.
+Options select behavior under a source name: Brave answers/search, Gemini grounded/chat, Grok web/X/both, OpenRouter grounded/chat, Parallel turbo/search and processor, Perplexity quick variant/deep effort, SpecStream speed/report depth, Valyu mode/output, You.com answer/research, Google retrieval service/vertical, and OpenAI model/effort. Validate against the shared catalog and local discovery.
 
-Deep Exa, Gemini, OpenAI, Parallel, Perplexity, Valyu, and You.com support recovery. Sources without a deep variant are skipped. See [costs and limits](/docs/php/costs-and-limits) before paid research.
+Deep Exa, Gemini, OpenAI, Parallel, Perplexity, SpecStream, Valyu, and You.com support recovery. Sources without a deep variant are skipped. See [costs and limits](/docs/php/costs-and-limits) before paid research.
 
 `keenable` reads `services.keenable.key` and returns up to 10 results from Keenable's own index with Cards turned off. Its results report Keenable's credits as the actual cost, at $0.004 a credit.
 

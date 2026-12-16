@@ -24,6 +24,7 @@ The shared catalog has 17 research sources and six AI answer engines chosen by n
 | `openrouter` | Grounded or chat | — | `quick`, `model` |
 | `parallel` | Turbo or search | Research | `quick`, `processor` |
 | `perplexity` | Sonar Pro, search, or agent | Deep Research | `quick`, `deep_effort` |
+| `specstream` | Search | Research report | `speed`, `report_depth` |
 | `tavily` | Search | — | — |
 | `valyu` | Search | Research | `mode`, `output` |
 | `you` | Answer or research | Research | `quick` |

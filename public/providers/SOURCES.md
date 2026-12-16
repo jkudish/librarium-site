@@ -20,6 +20,7 @@ Brand marks identify supported integrations, not endorsements. Trademarks belong
 - SerpBase: https://serpbase.dev/icon.svg — official brand asset.
 - Cloro: https://cloro.dev/favicon-192.png — official site icon, linked by `https://cloro.dev/`; the square mark rather than the wide `logo.svg` wordmark.
 - DataForSEO: https://dataforseo.com/wp-content/uploads/2022/04/cropped-favicon_512-1-192x192.png — official brand asset.
+- SpecStream: https://specstream.ai/favicon.svg?v=mark-1 — official site icon, linked by `https://specstream.ai/`; dark-mode color override removed for this light-background site.
 - Valyu: https://valyu.ai/favicon.svg — official brand asset; dark-mode color override removed for this light-background site.
 - You.com: https://you.com/docs/api/fern-docs/favicon.ico — official docs icon, served as PNG and retained as `you.png`.
 

@@ -21,7 +21,7 @@
     "@phosphor-icons/core": "^2.1.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
-    "librarium-spec": "github:jkudish/librarium-spec#60efdef515b44aa84fefdfbd9bed6c8a8f01c62b",
+    "librarium-spec": "github:jkudish/librarium-spec#70bcfcda4e7adaf71610c3eb48b42eac4ce9bf9a",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {

@@ -10,7 +10,7 @@ import { WORKFLOWS, FEATURED_SOURCES, FEATURED_ENGINES, FEATURED_COLLECTORS, SOU
 import { RESEARCH_DEMO, RUN_EXAMPLE, COMPARED_TOOLS, PROVIDER_COMPARISON, formatElapsed, renderCapturedMarkdown } from "../data/research-demo";
 import { INSTALL_CHOICES } from "../data/setup-prompt";
 
-const providerMark = (logo: string) => `/providers/${logo}.${["you", "serpapi", "dataforseo", "cloro", "serply"].includes(logo) ? "png" : "svg"}`;
+const providerMark = (logo: string) => `/providers/${logo}.${["you", "serpapi", "dataforseo", "cloro", "serply", "keenable"].includes(logo) ? "png" : "svg"}`;
 const capturedCommand = `librarium research "${RESEARCH_DEMO.query}" --deep`;
 const products = [
   { title: "Agents & MCP", description: "Give Claude Code, Codex, Cursor, and other agents a research tool. One prompt sets it up.", href: "/agents", link: "Explore Agents & MCP" },

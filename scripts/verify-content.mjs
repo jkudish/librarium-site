@@ -27,7 +27,7 @@ assert.equal(NODE_FLOOR, "22.12.0");
 assert.equal(PRODUCT_VERSION, "2.1.0");
 assert.deepEqual(SOURCES, catalog.sources.filter((source) => source.kind === "research"));
 assert.deepEqual(ENGINES, catalog.engines);
-assert.equal(SOURCE_COUNT, 16);
+assert.equal(SOURCE_COUNT, 17);
 assert.equal(ENGINE_COUNT, 6);
 assert.deepEqual(FEATURED_SOURCES.map((source) => source.id), SOURCES.map((source) => source.id));
 assert.deepEqual(WORKFLOWS.map((choice) => choice.id), ["quick", "deep", "engines"]);
@@ -397,12 +397,12 @@ assert.deepEqual(homePage.querySelectorAll("[data-engine]").map((node) => node.g
 for (const engine of ENGINES) assert(homeText.includes(engine.name), `missing engine ${engine.id}`);
 assert.deepEqual(homePage.querySelectorAll("[data-collector]").map((node) => node.getAttribute("data-collector")), ["searchapi", "serpapi", "serpbase", "dataforseo", "cloro", "serply", "firecrawl"]);
 for (const collector of FEATURED_COLLECTORS) {
-  const mark = `/providers/${collector.logo}.${["you", "serpapi", "dataforseo", "cloro", "serply"].includes(collector.logo) ? "png" : "svg"}`;
+  const mark = `/providers/${collector.logo}.${["you", "serpapi", "dataforseo", "cloro", "serply", "keenable"].includes(collector.logo) ? "png" : "svg"}`;
   assert(homeText.includes(collector.name) && home.includes(mark) && existsSync(outputPath(mark)), `missing collector ${collector.id}`);
 }
 for (const source of FEATURED_SOURCES) {
   assert(homeText.includes(source.name), `missing catalog source ${source.id}`);
-  const mark = `/providers/${source.logo}.${["you", "serpapi", "dataforseo", "cloro", "serply"].includes(source.logo) ? "png" : "svg"}`;
+  const mark = `/providers/${source.logo}.${["you", "serpapi", "dataforseo", "cloro", "serply", "keenable"].includes(source.logo) ? "png" : "svg"}`;
   assert(home.includes(mark) && existsSync(outputPath(mark)), `missing mark ${source.id}`);
 }
 assert(homePage.querySelector("#research-example"));

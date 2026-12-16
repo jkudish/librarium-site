@@ -1,9 +1,10 @@
 import { getCollection } from "astro:content";
+import { resolveAffiliateLinks } from "./affiliate-links";
 
 type DocEntry = { data: { title: string; description: string }; body?: string };
 
 export function serializeDocEntry(entry: DocEntry): string {
-  return `# ${entry.data.title}\n\n> ${entry.data.description}\n\n${entry.body ?? ""}`;
+  return `# ${entry.data.title}\n\n> ${entry.data.description}\n\n${resolveAffiliateLinks(entry.body ?? "")}`;
 }
 
 export async function serializeDocs(collection: "docs" | "v1Docs" | "phpDocs"): Promise<string> {

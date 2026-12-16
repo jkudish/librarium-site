@@ -8,6 +8,7 @@ import { NODE_FLOOR, PRODUCT_VERSION, SOURCES, ENGINES, SOURCE_COUNT, ENGINE_COU
 import { AGENT_SETUP_PROMPT, INSTALL_CHOICES, agentSetupPromptFor } from "../src/data/setup-prompt.ts";
 import { RESEARCH_COMMANDS } from "../src/data/research-commands.ts";
 import { READING_LABELS } from "../src/data/reading-labels.ts";
+import { AFFILIATE_LINKS, resolveAffiliateLinks } from "../src/lib/affiliate-links.ts";
 import { RESEARCH_DEMO, RUN_EXAMPLE, cleanCitationMarkers, renderCapturedMarkdown } from "../src/data/research-demo.ts";
 
 const root = resolve(import.meta.dirname, "..");
@@ -151,6 +152,21 @@ for (const path of walk(dist).filter((path) => [".html", ".md", ".txt"].includes
 }
 assert(llms.includes("Legacy v1 documentation is preserved") && full.includes("Legacy v1 documentation is preserved"));
 
+// Affiliate links resolve everywhere, are marked sponsored, and carry a disclosure in the same paragraph (DataForSEO Terms §6.2).
+const affiliateUrls = Object.values(AFFILIATE_LINKS);
+let affiliateLinkCount = 0;
+for (const path of walk(dist).filter((path) => [".html", ".md", ".txt"].includes(extname(path)))) {
+  const content = readFileSync(path, "utf8");
+  assert(!content.includes("affiliate:"), `${relative(dist, path)} has an unresolved affiliate link`);
+  if (extname(path) !== ".html") continue;
+  for (const link of parse(content, parseOptions).querySelectorAll("a").filter((a) => affiliateUrls.includes(a.getAttribute("href")))) {
+    affiliateLinkCount++;
+    assert.equal(link.getAttribute("rel"), "sponsored noopener", `${relative(dist, path)} affiliate link must be sponsored`);
+    assert.match(link.parentNode.textContent, /affiliate link: Librarium may earn a commission/i, `${relative(dist, path)} affiliate link needs an adjacent disclosure`);
+  }
+}
+assert.equal(affiliateLinkCount, 3);
+
 // Raw pages and bundles must retain every authored paragraph, not excerpts.
 const collections = [
   ["docs", "docs"], ["php-docs", "docs/php"], ["v1-docs", "v1"],
@@ -169,7 +185,7 @@ for (const [collection, route] of collections) {
     const raw = output(`${route}/${name}`);
     const html = output(`${route}/${slug === "index" ? "" : `${slug}/`}index.html`);
     const page = parse(html, parseOptions);
-    assert(raw.includes(body(read(`src/content/${collection}/${name}`))), `${route}/${name} truncated raw body`);
+    assert(raw.includes(resolveAffiliateLinks(body(read(`src/content/${collection}/${name}`)))), `${route}/${name} truncated raw body`);
     assert(bundle.includes(raw.trim()), `${route}/${name} missing from bundle`);
     assert(html.includes(`href="/${route}/${name}"`) && html.includes(`href="/${route}/all.md"`));
     const nav = page.querySelector('nav[aria-label="Documentation"]');

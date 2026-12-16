@@ -48,6 +48,8 @@ An engine the configured service cannot retrieve is skipped with `no_collector`.
 
 DataForSEO and Cloro take a `priority` engine option: `standard` (default) submits a queued provider task that the Run finishes later, even at quick depth; `live` makes one synchronous call. Cloro observes each answer in a logged-out browser session, so it reports no model choice, and it deletes finished tasks 24 hours after submission: a `standard` result not retrieved by then fails. Cloro bills in credits, not USD, so its results carry `cost.reported: null`; the credits charged stay in the stored evidence, together with extras such as ChatGPT brand entities and search queries.
 
+To use DataForSEO, [create an account](affiliate:dataforseo) and set its login and password as shown in [configuration](/docs/configuration). *Affiliate link: Librarium may earn a commission on purchases made through it.*
+
 Multiple engines can use the same service. Their results use `observation: surface`, distinct from research API output. Retrieved observations may differ from a user's account, location, or subscription.
 
 ## Costs and credentials

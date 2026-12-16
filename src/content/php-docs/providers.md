@@ -20,6 +20,8 @@ ChatGPT (`chatgpt`), Gemini (`gemini-app`), Google AI Mode (`google-ai-mode`), G
 
 SearchAPI is the default retrieval service and retrieves every engine except `bing-ai-mode`. DataForSEO retrieves `chatgpt`, `gemini-app`, and `google-ai-mode` with required location/language controls. Cloro retrieves `chatgpt`, `gemini-app`, `google-ai-mode`, `google-ai-overview`, and `bing-ai-mode` (Bing's AI answer page, a different product from Copilot); it does not retrieve `copilot`. An engine the configured service cannot retrieve is skipped with `no_collector`.
 
+[Create a DataForSEO account](affiliate:dataforseo) for API credentials. *Affiliate link: Librarium may earn a commission on purchases made through it.*
+
 DataForSEO and Cloro take a `priority` option: `standard` (default) submits a provider task that supports recovery even at quick depth; `live` makes one synchronous call. Cloro reads `services.cloro.key`, needs an uppercase ISO `country`, observes answers in a logged-out browser session, and deletes finished tasks 24 hours after submission, so a `standard` result not retrieved by then fails. Cloro bills in credits, so results carry `cost.reported: null`; credits charged and extras such as ChatGPT brand entities stay in `$run->evidence()`. Set your plan's credit rate in laravel-ai-pricing for estimates.
 
 Configure the retrieval service separately from the source name. Inspect the package reference for exact controls; account availability and paid acceptance are separate from offline support.

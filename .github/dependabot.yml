@@ -23,3 +23,8 @@ updates:
         applies-to: security-updates
         patterns:
           - "*"
+    ignore:
+      # astro check refuses TypeScript 7; Astro's replacement checker needs
+      # TypeScript 7.1. Lift this once Astro supports a stable TypeScript 7.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]

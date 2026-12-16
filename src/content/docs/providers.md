@@ -4,7 +4,7 @@ description: Research sources, quick/deep variants, AI answer engines, and avail
 order: 5
 ---
 
-The shared catalog has 16 research sources and six AI answer engines chosen by name. The website grid and counts read pinned `librarium-spec/sources.json`; `librarium sources --json` reports what your installation can actually use.
+The shared catalog has 17 research sources and six AI answer engines chosen by name. The website grid and counts read pinned `librarium-spec/sources.json`; `librarium sources --json` reports what your installation can actually use.
 
 ## Research sources
 
@@ -19,6 +19,7 @@ The shared catalog has 16 research sources and six AI answer engines chosen by n
 | `grok` | Web, X, or both | — | `search` |
 | `jina` | Search | — | — |
 | `kagi` | FastGPT | — | — |
+| `keenable` | Search | — | — |
 | `openai` | Chat with web search | Research | `model`, `effort` |
 | `openrouter` | Grounded or chat | — | `quick`, `model` |
 | `parallel` | Turbo or search | Research | `quick`, `processor` |
@@ -28,6 +29,8 @@ The shared catalog has 16 research sources and six AI answer engines chosen by n
 | `you` | Answer or research | Research | `quick` |
 
 Every source has at most one selected quick and deep variant. Variant and option availability differs by language. Inspect local discovery before selection. Deep variants support recovery; quick variants usually run in the calling process.
+
+`keenable` searches Keenable's own web index and reads `KEENABLE_API_KEY`. It returns up to 10 results with Keenable's Cards turned off, so every citation is a real page, and it reports each call's cost from Keenable's credits ($0.004 a credit). On its default data policy, Keenable logs the query, results, IP address, and user agent ([data privacy](https://docs.keenable.ai/data-privacy)).
 
 ## AI answer engines
 

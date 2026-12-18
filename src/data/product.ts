@@ -17,7 +17,7 @@ export const FEATURED_SOURCES = SOURCES.map((source) => ({
   hint: "deep" in source.variants ? "Quick + deep" : "Quick",
 }));
 
-const engineLogos: Record<string, string> = { chatgpt: "openai", "gemini-app": "gemini", "google-ai-mode": "google", "google-ai-overview": "google", copilot: "copilot", "bing-ai-mode": "bing" };
+const engineLogos: Record<string, string> = { chatgpt: "openai", "gemini-app": "gemini", "google-ai-mode": "google", "google-ai-overview": "google", copilot: "copilot", "bing-ai-mode": "bing", "meta-ai": "meta" };
 export const FEATURED_ENGINES = ENGINES.map((engine) => ({
   id: engine.id,
   name: engine.name,
@@ -26,7 +26,7 @@ export const FEATURED_ENGINES = ENGINES.map((engine) => ({
 }));
 
 // Retrieval services are catalog collectors: engine collectors and google's collector option.
-const collectorNames: Record<string, string> = { searchapi: "SearchAPI", serpapi: "SerpApi", serpbase: "SerpBase", dataforseo: "DataForSEO", cloro: "Cloro", firecrawl: "Firecrawl" };
+const collectorNames: Record<string, string> = { searchapi: "SearchAPI", serpapi: "SerpApi", serpbase: "SerpBase", dataforseo: "DataForSEO", cloro: "Cloro", serply: "Serply", firecrawl: "Firecrawl" };
 const collectorOrder = Object.keys(collectorNames);
 export const COLLECTOR_IDS = [...new Set([
   ...catalog.engines.flatMap((engine) => Object.keys(engine.collectors)),

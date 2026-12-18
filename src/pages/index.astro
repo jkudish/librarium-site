@@ -6,6 +6,7 @@ import CommandText from "../components/CommandText.astro";
 import CodePanel from "../components/CodePanel.astro";
 import Base from "../layouts/Base.astro";
 import EvidenceControls from "../components/EvidenceControls.astro";
+import { AFFILIATE_LINKS } from "../lib/affiliate-links";
 import { WORKFLOWS, FEATURED_SOURCES, FEATURED_ENGINES, FEATURED_COLLECTORS, SOURCE_COUNT, ENGINE_COUNT } from "../data/product";
 import { RESEARCH_DEMO, RUN_EXAMPLE, COMPARED_TOOLS, PROVIDER_COMPARISON, formatElapsed, renderCapturedMarkdown } from "../data/research-demo";
 import { INSTALL_CHOICES } from "../data/setup-prompt";
@@ -191,11 +192,21 @@ const products = [
           <ul role="list" class="mt-4 grid grid-cols-2 border-t border-l border-neutral-200 sm:grid-cols-3 lg:grid-cols-6" aria-label="Retrieval services">
             {FEATURED_COLLECTORS.map((collector) => (
               <li data-collector={collector.id} class="flex items-center gap-3 border-r border-b border-neutral-200 p-4 text-base text-neutral-700 sm:flex-col sm:text-center sm:text-sm">
-                <div class="provider-logo"><img src={providerMark(collector.logo)} alt="" width="28" height="28" loading="lazy" class="logo-mono size-7 object-contain grayscale" /></div>
-                <p>{collector.name}</p>
+                {AFFILIATE_LINKS[collector.id] ? (
+                  <a href={AFFILIATE_LINKS[collector.id]} rel="sponsored noopener" class="flex items-center gap-3 hover:text-neutral-950 sm:flex-col">
+                    <div class="provider-logo"><img src={providerMark(collector.logo)} alt="" width="28" height="28" loading="lazy" class="logo-mono size-7 object-contain grayscale" /></div>
+                    <p class="flex flex-col sm:items-center"><span class="underline decoration-neutral-300 underline-offset-4">{collector.name}</span><span class="text-sm text-neutral-500 sm:text-xs">Affiliate link</span></p>
+                  </a>
+                ) : (
+                  <>
+                    <div class="provider-logo"><img src={providerMark(collector.logo)} alt="" width="28" height="28" loading="lazy" class="logo-mono size-7 object-contain grayscale" /></div>
+                    <p>{collector.name}</p>
+                  </>
+                )}
               </li>
             ))}
           </ul>
+          <p class="mt-3 text-sm text-neutral-500">The DataForSEO and Cloro tiles are affiliate links: Librarium may earn a commission on purchases made through them.</p>
           <div class="mt-6 flex flex-wrap gap-5 text-base font-medium text-amber-800 sm:text-sm">
             <a href="/docs/providers" class="hover:text-amber-600">JavaScript provider capabilities →</a>
             <a href="/docs/php/providers" class="hover:text-amber-600">Laravel provider capabilities →</a>

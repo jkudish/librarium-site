@@ -10,7 +10,7 @@ Librarium::research($question)->deep()->only(['exa', 'openai']);
 Librarium::research($question)->only(['chatgpt', 'copilot']);
 ```
 
-Quick is the default; deep selects research reports. Sources without a deep variant are skipped as `no_deep_variant`. Recovery support depends on the retrieval service: quick DataForSEO standard tasks and Firecrawl agent retrieval can also save recovery details.
+Quick is the default; deep selects research reports. Sources without a deep variant are skipped as `no_deep_variant`. Recovery support depends on the retrieval service: quick [DataForSEO](affiliate:dataforseo) standard tasks and Firecrawl agent retrieval can also save recovery details. *Affiliate link: Librarium may earn a commission on purchases made through it.*
 
 Omit `only()` to use every configured research source, never engines. `skip()` removes names after expansion. Unknown and explicitly unconfigured names fail. Inspect `Librarium::sources()` or `librarium:sources` for language and variant availability.
 

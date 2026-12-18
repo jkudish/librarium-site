@@ -55,7 +55,7 @@ Google's retrieval service is SearchAPI, SerpAPI, Serpbase, or Cloro. Set it wit
 { "sources": { "google": { "collector": "searchapi" } } }
 ```
 
-To retrieve AI answer engines through Cloro or DataForSEO, set the engine collector and its key. An entry such as `engines["google-ai-mode"]` can override `collector`, `key`, `priority`, and `options` for that engine:
+To retrieve AI answer engines through Cloro, DataForSEO, or SerpBase, set the engine collector and its key. An entry such as `engines["google-ai-mode"]` can override `collector`, `key`, `priority`, and `options` for that engine:
 
 ```json
 {
@@ -69,7 +69,7 @@ To retrieve AI answer engines through Cloro or DataForSEO, set the engine collec
 }
 ```
 
-Without a key, each collector reads its own environment variable: `SEARCHAPI_API_KEY`, `CLORO_API_KEY`, or `DATAFORSEO_LOGIN` and `DATAFORSEO_PASSWORD`.
+Without a key, each collector reads its own environment variable: `SEARCHAPI_API_KEY`, `CLORO_API_KEY`, `SERPBASE_API_KEY`, or `DATAFORSEO_LOGIN` and `DATAFORSEO_PASSWORD`.
 
 Cloro needs an uppercase ISO `country`; DataForSEO needs `locationCode` and `languageCode`. `openai`, `claude`, `perplexity`, and `gemini` also accept `collector: "dataforseo"`, which asks the same model through DataForSEO's LLM Responses API for quick research.
 

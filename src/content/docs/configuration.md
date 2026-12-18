@@ -46,6 +46,8 @@ A source is set up when it has a resolved key and `enabled` is not false. Enviro
 | `brave.results` | `answer` or `search` |
 | `parallel.processor` | Defaults to `pro` |
 | `openai.effort` | Reasoning effort |
+| `specstream.speed` | `default` (with an answer) or `fast` (search results only) |
+| `specstream.report_depth` | `quick`, `standard` (default), or `deep` research report |
 
 A call can override options through `{ options: { parallel: { processor: 'ultra' } } }`.
 

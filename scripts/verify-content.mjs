@@ -27,7 +27,7 @@ assert.equal(NODE_FLOOR, "22.12.0");
 assert.equal(PRODUCT_VERSION, "2.1.0");
 assert.deepEqual(SOURCES, catalog.sources.filter((source) => source.kind === "research"));
 assert.deepEqual(ENGINES, catalog.engines);
-assert.equal(SOURCE_COUNT, 18);
+assert.equal(SOURCE_COUNT, 19);
 assert.equal(ENGINE_COUNT, 7);
 assert.deepEqual(FEATURED_SOURCES.map((source) => source.id), SOURCES.map((source) => source.id));
 assert.deepEqual(WORKFLOWS.map((choice) => choice.id), ["quick", "deep", "engines"]);

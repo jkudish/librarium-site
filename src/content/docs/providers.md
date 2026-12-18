@@ -35,7 +35,7 @@ ChatGPT (`chatgpt`), Gemini (`gemini-app`), Google AI Mode (`google-ai-mode`), G
 
 Configure the retrieval service separately from the engine name. SearchAPI is the default and is unchanged.
 
-| Engine | SearchAPI | [DataForSEO](affiliate:dataforseo) | Cloro |
+| Engine | SearchAPI | [DataForSEO](affiliate:dataforseo) | [Cloro](affiliate:cloro) |
 | --- | --- | --- | --- |
 | `chatgpt` | ✓ | ✓ | ✓ |
 | `gemini-app` | ✓ | ✓ | ✓ |
@@ -44,11 +44,11 @@ Configure the retrieval service separately from the engine name. SearchAPI is th
 | `copilot` | ✓ | — | — |
 | `bing-ai-mode` | — | — | ✓ |
 
-*The DataForSEO link is an affiliate link: Librarium may earn a commission on purchases made through it.*
+*The DataForSEO and Cloro links are affiliate links: Librarium may earn a commission on purchases made through them.*
 
-An engine the configured service cannot retrieve is skipped with `no_collector`. `bing-ai-mode` is Bing's AI answer page (bing.com/copilotsearch), a different product from Copilot, and only Cloro retrieves it. The PHP package can also use the Firecrawl browser adapter.
+An engine the configured service cannot retrieve is skipped with `no_collector`. `bing-ai-mode` is Bing's AI answer page (bing.com/copilotsearch), a different product from Copilot, and only [Cloro](affiliate:cloro) retrieves it. The PHP package can also use the Firecrawl browser adapter. *Affiliate link: Librarium may earn a commission on purchases made through it.*
 
-[DataForSEO](affiliate:dataforseo) and Cloro take a `priority` engine option: `standard` (default) submits a queued provider task that the Run finishes later, even at quick depth; `live` makes one synchronous call. Cloro observes each answer in a logged-out browser session, so it reports no model choice, and it deletes finished tasks 24 hours after submission: a `standard` result not retrieved by then fails. Cloro bills in credits, not USD, so its results carry `cost.reported: null`; the credits charged stay in the stored evidence, together with extras such as ChatGPT brand entities and search queries. *Affiliate link: Librarium may earn a commission on purchases made through it.*
+[DataForSEO](affiliate:dataforseo) and [Cloro](affiliate:cloro) take a `priority` engine option: `standard` (default) submits a queued provider task that the Run finishes later, even at quick depth; `live` makes one synchronous call. Cloro observes each answer in a logged-out browser session, so it reports no model choice, and it deletes finished tasks 24 hours after submission: a `standard` result not retrieved by then fails. Cloro bills in credits, not USD, so its results carry `cost.reported: null`; the credits charged stay in the stored evidence, together with extras such as ChatGPT brand entities and search queries. *Affiliate links: Librarium may earn a commission on purchases made through them.*
 
 To use DataForSEO, [create an account](affiliate:dataforseo) and set its login and password as shown in [configuration](/docs/configuration). *Affiliate link: Librarium may earn a commission on purchases made through it.*
 

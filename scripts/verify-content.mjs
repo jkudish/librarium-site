@@ -152,26 +152,42 @@ for (const path of walk(dist).filter((path) => [".html", ".md", ".txt"].includes
 }
 assert(llms.includes("Legacy v1 documentation is preserved") && full.includes("Legacy v1 documentation is preserved"));
 
-// Affiliate links resolve everywhere, are marked sponsored, and carry a disclosure in the same paragraph (DataForSEO Terms §6.2).
-const affiliateUrls = Object.values(AFFILIATE_LINKS);
-let affiliateLinkCount = 0;
+// Affiliate links resolve everywhere, are marked sponsored, and carry a disclosure next to them (DataForSEO Terms §6.2).
+// Every prose mention of an affiliate provider, outside code, sits in or next to its own sponsored link.
+const affiliateNames = { dataforseo: /DataForSEO/i, cloro: /Cloro/i };
+const disclosure = /affiliate links?: Librarium may earn a commission/i;
+const affiliateLinkCounts = Object.fromEntries(Object.keys(AFFILIATE_LINKS).map((id) => [id, 0]));
 for (const path of walk(dist).filter((path) => [".html", ".md", ".txt"].includes(extname(path)))) {
   const content = readFileSync(path, "utf8");
-  assert(!content.includes("affiliate:"), `${relative(dist, path)} has an unresolved affiliate link`);
-  if (extname(path) !== ".html") continue;
-  for (const link of parse(content, parseOptions).querySelectorAll("a").filter((a) => affiliateUrls.includes(a.getAttribute("href")))) {
-    affiliateLinkCount++;
-    assert.equal(link.getAttribute("rel"), "sponsored noopener", `${relative(dist, path)} affiliate link must be sponsored`);
+  const label = relative(dist, path);
+  assert(!content.includes("affiliate:"), `${label} has an unresolved affiliate link`);
+  if (extname(path) !== ".html" || label.startsWith("v1/")) continue;
+  const page = parse(content, parseOptions);
+  for (const link of page.querySelectorAll("a")) {
+    const id = Object.keys(AFFILIATE_LINKS).find((key) => AFFILIATE_LINKS[key] === link.getAttribute("href"));
+    if (!id) continue;
+    affiliateLinkCounts[id]++;
+    assert.equal(link.getAttribute("rel"), "sponsored noopener", `${label} affiliate link must be sponsored`);
     // The disclosure sits in the link's paragraph, or right after the table or list holding it.
     let block = link;
     while (block && !["P", "LI", "TD", "TH"].includes(block.tagName)) block = block.parentNode;
-    const container = ["TD", "TH"].includes(block?.tagName) ? block.closest("table") : block?.tagName === "LI" ? block.parentNode : null;
+    const container = ["TD", "TH"].includes(block?.tagName) ? block.closest("table") : block?.tagName === "LI" ? block.closest("ul, ol") : null;
     const nearby = `${block?.textContent ?? ""} ${container?.nextElementSibling?.textContent ?? ""}`;
-    assert.match(nearby, /affiliate link: Librarium may earn a commission/i, `${relative(dist, path)} affiliate link needs an adjacent disclosure`);
+    assert.match(nearby, disclosure, `${label} ${id} link needs an adjacent disclosure`);
+    assert.match(block?.textContent ?? "", affiliateNames[id], `${label} ${id} link must sit beside a mention of ${id}`);
+  }
+  for (const element of page.querySelectorAll("main p, main li, main td, main th, main h2, main h3, main h4")) {
+    if (element.closest('a[rel="sponsored noopener"]') || element.querySelector("p, li, td, th")) continue;
+    const prose = parse(element.innerHTML);
+    prose.querySelectorAll("code, pre").forEach((node) => node.remove());
+    for (const [id, name] of Object.entries(affiliateNames)) {
+      if (!name.test(prose.textContent.replace(/[^.]*affiliate links?: Librarium may earn a commission[^.]*\./gi, ""))) continue;
+      const linked = element.querySelectorAll("a").some((a) => a.getAttribute("href") === AFFILIATE_LINKS[id]);
+      assert(linked, `${label} mentions ${id} without its affiliate link: ${element.textContent.slice(0, 80)}`);
+    }
   }
 }
-// Every DataForSEO mention in docs prose and the homepage retrieval tile links to the referral URL.
-assert.equal(affiliateLinkCount, 11);
+assert(Object.values(affiliateLinkCounts).every((count) => count > 0), "every affiliate provider must be linked");
 
 // Raw pages and bundles must retain every authored paragraph, not excerpts.
 const collections = [
@@ -418,6 +434,7 @@ assert.equal(homePage.querySelectorAll("[data-source]").length, SOURCE_COUNT);
 assert.deepEqual(homePage.querySelectorAll("[data-engine]").map((node) => node.getAttribute("data-engine")), ENGINES.map((engine) => engine.id));
 for (const engine of ENGINES) assert(homeText.includes(engine.name), `missing engine ${engine.id}`);
 assert.deepEqual(homePage.querySelectorAll("[data-collector]").map((node) => node.getAttribute("data-collector")), ["searchapi", "serpapi", "serpbase", "dataforseo", "cloro", "firecrawl"]);
+for (const id of Object.keys(AFFILIATE_LINKS)) assert.equal(homePage.querySelector(`[data-collector="${id}"] a[rel="sponsored noopener"]`)?.getAttribute("href"), AFFILIATE_LINKS[id], `homepage ${id} tile must link to its affiliate URL`);
 for (const collector of FEATURED_COLLECTORS) {
   const mark = `/providers/${collector.logo}.${["you", "serpapi", "dataforseo", "cloro"].includes(collector.logo) ? "png" : "svg"}`;
   assert(homeText.includes(collector.name) && home.includes(mark) && existsSync(outputPath(mark)), `missing collector ${collector.id}`);

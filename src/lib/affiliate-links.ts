@@ -3,6 +3,7 @@
 // and llms files get the same URL. Every such link needs a disclosure next to it.
 export const AFFILIATE_LINKS: Record<string, string> = {
   dataforseo: "https://try.dataforseo.com/t4b2pa6webqr",
+  cloro: "https://cloro.com?fpr=nicbl3",
 };
 
 function affiliateUrl(id: string): string {

@@ -39,15 +39,17 @@ ChatGPT (`chatgpt`), Gemini (`gemini-app`), Google AI Mode (`google-ai-mode`), G
 
 Configure the retrieval service separately from the engine name. SearchAPI is the default and is unchanged.
 
-| Engine | SearchAPI | DataForSEO | Cloro |
-| --- | --- | --- | --- |
-| `chatgpt` | ✓ | ✓ | ✓ |
-| `gemini-app` | ✓ | ✓ | ✓ |
-| `google-ai-mode` | ✓ | ✓ | ✓ |
-| `google-ai-overview` | ✓ | — | ✓ |
-| `copilot` | ✓ | — | — |
-| `bing-ai-mode` | — | — | ✓ |
-| `meta-ai` | — | — | ✓ |
+| Engine | SearchAPI | DataForSEO | Cloro | SerpBase |
+| --- | --- | --- | --- | --- |
+| `chatgpt` | ✓ | ✓ | ✓ | — |
+| `gemini-app` | ✓ | ✓ | ✓ | — |
+| `google-ai-mode` | ✓ | ✓ | ✓ | ✓ |
+| `google-ai-overview` | ✓ | — | ✓ | — |
+| `copilot` | ✓ | — | — | — |
+| `bing-ai-mode` | — | — | ✓ | — |
+| `meta-ai` | — | — | ✓ | — |
+
+SerpBase retrieves `google-ai-mode` in one synchronous call with no `priority` option. It reads `SERPBASE_API_KEY` and accepts optional `gl` and `hl`. A lookup costs 3 credits. Results include the answer and its cited pages, with `cost.reported: null`; set your `creditUsd` rate for a USD estimate.
 
 An engine the configured service cannot retrieve is skipped with `no_collector`. `bing-ai-mode` is Bing's AI answer page (bing.com/copilotsearch), a different product from Copilot. Only Cloro retrieves `bing-ai-mode` and `meta-ai`. The `bing` research source returns Bing web results through Cloro, reads `CLORO_API_KEY`, and makes one synchronous call. The PHP package can also use the Firecrawl browser adapter.
 

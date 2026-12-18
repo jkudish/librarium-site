@@ -30,6 +30,8 @@ When ChatGPT or Meta AI reports web search queries, the result carries them as `
 
 Configure the retrieval service separately from the source name. Inspect the package reference for exact controls; account availability and paid acceptance are separate from offline support.
 
+SerpBase retrieves `google-ai-mode` in one synchronous call with no `priority` option. It reads `services.serpbase.key` and accepts optional `gl` and `hl`. A lookup costs 3 credits. Results include the answer and its cited pages, with `cost.reported: null`; configure `serpbase:google-ai-mode` with your credit rate in laravel-ai-pricing for estimates.
+
 ```php
 'engines' => ['collector' => 'cloro', 'options' => ['country' => 'US']],
 'sources' => ['google' => ['collector' => 'cloro', 'options' => ['country' => 'US']]],

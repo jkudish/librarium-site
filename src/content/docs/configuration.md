@@ -55,7 +55,7 @@ Google's retrieval service is SearchAPI, SerpAPI, Serpbase, or Cloro. Set it wit
 { "sources": { "google": { "collector": "searchapi" } } }
 ```
 
-To retrieve AI answer engines through Cloro or DataForSEO, set the engine collector and its key. An entry such as `engines["google-ai-mode"]` can override `collector`, `key`, `priority`, and `options` for that engine:
+To retrieve AI answer engines through Cloro or [DataForSEO](affiliate:dataforseo), set the engine collector and its key. An entry such as `engines["google-ai-mode"]` can override `collector`, `key`, `priority`, and `options` for that engine. *Affiliate link: Librarium may earn a commission on purchases made through it.*
 
 ```json
 {
@@ -73,7 +73,7 @@ Without a key, each collector reads its own environment variable: `SEARCHAPI_API
 
 Don't have DataForSEO credentials yet? [Create a DataForSEO account](affiliate:dataforseo) and copy the API login and password from its dashboard. *This is an affiliate link: Librarium may earn a commission if you buy API credits through it. SearchAPI remains the default retrieval service.*
 
-Cloro needs an uppercase ISO `country`; DataForSEO needs `locationCode` and `languageCode`. `openai`, `claude`, `perplexity`, and `gemini` also accept `collector: "dataforseo"`, which asks the same model through DataForSEO's LLM Responses API for quick research.
+Cloro needs an uppercase ISO `country`; [DataForSEO](affiliate:dataforseo) needs `locationCode` and `languageCode`. `openai`, `claude`, `perplexity`, and `gemini` also accept `collector: "dataforseo"`, which asks the same model through DataForSEO's LLM Responses API for quick research. *Affiliate link: Librarium may earn a commission on purchases made through it.*
 
 ## Storage and retention
 

@@ -162,10 +162,16 @@ for (const path of walk(dist).filter((path) => [".html", ".md", ".txt"].includes
   for (const link of parse(content, parseOptions).querySelectorAll("a").filter((a) => affiliateUrls.includes(a.getAttribute("href")))) {
     affiliateLinkCount++;
     assert.equal(link.getAttribute("rel"), "sponsored noopener", `${relative(dist, path)} affiliate link must be sponsored`);
-    assert.match(link.parentNode.textContent, /affiliate link: Librarium may earn a commission/i, `${relative(dist, path)} affiliate link needs an adjacent disclosure`);
+    // The disclosure sits in the link's paragraph, or right after the table or list holding it.
+    let block = link;
+    while (block && !["P", "LI", "TD", "TH"].includes(block.tagName)) block = block.parentNode;
+    const container = ["TD", "TH"].includes(block?.tagName) ? block.closest("table") : block?.tagName === "LI" ? block.parentNode : null;
+    const nearby = `${block?.textContent ?? ""} ${container?.nextElementSibling?.textContent ?? ""}`;
+    assert.match(nearby, /affiliate link: Librarium may earn a commission/i, `${relative(dist, path)} affiliate link needs an adjacent disclosure`);
   }
 }
-assert.equal(affiliateLinkCount, 3);
+// Every DataForSEO mention in docs prose and the homepage retrieval tile links to the referral URL.
+assert.equal(affiliateLinkCount, 11);
 
 // Raw pages and bundles must retain every authored paragraph, not excerpts.
 const collections = [

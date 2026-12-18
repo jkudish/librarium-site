@@ -2,8 +2,7 @@
 // lives only here. HTML pages get the URL with rel="sponsored"; Markdown twins
 // and llms files get the same URL. Every such link needs a disclosure next to it.
 export const AFFILIATE_LINKS: Record<string, string> = {
-  // TODO: replace with Joey's PartnerStack referral link once DataForSEO approves him.
-  dataforseo: "https://dataforseo.com/?ref=REPLACE_WITH_PARTNERSTACK_LINK",
+  dataforseo: "https://try.dataforseo.com/t4b2pa6webqr",
 };
 
 function affiliateUrl(id: string): string {

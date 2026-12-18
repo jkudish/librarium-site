@@ -35,18 +35,20 @@ ChatGPT (`chatgpt`), Gemini (`gemini-app`), Google AI Mode (`google-ai-mode`), G
 
 Configure the retrieval service separately from the engine name. SearchAPI is the default and is unchanged.
 
-| Engine | SearchAPI | DataForSEO | Cloro |
-| --- | --- | --- | --- |
-| `chatgpt` | ✓ | ✓ | ✓ |
-| `gemini-app` | ✓ | ✓ | ✓ |
-| `google-ai-mode` | ✓ | ✓ | ✓ |
-| `google-ai-overview` | ✓ | — | ✓ |
-| `copilot` | ✓ | — | — |
-| `bing-ai-mode` | — | — | ✓ |
+| Engine | SearchAPI | DataForSEO | Cloro | SerpBase |
+| --- | --- | --- | --- | --- |
+| `chatgpt` | ✓ | ✓ | ✓ | — |
+| `gemini-app` | ✓ | ✓ | ✓ | — |
+| `google-ai-mode` | ✓ | ✓ | ✓ | ✓ |
+| `google-ai-overview` | ✓ | — | ✓ | — |
+| `copilot` | ✓ | — | — | — |
+| `bing-ai-mode` | — | — | ✓ | — |
 
 An engine the configured service cannot retrieve is skipped with `no_collector`. `bing-ai-mode` is Bing's AI answer page (bing.com/copilotsearch), a different product from Copilot, and only Cloro retrieves it. The PHP package can also use the Firecrawl browser adapter.
 
 DataForSEO and Cloro take a `priority` engine option: `standard` (default) submits a queued provider task that the Run finishes later, even at quick depth; `live` makes one synchronous call. Cloro observes each answer in a logged-out browser session, so it reports no model choice, and it deletes finished tasks 24 hours after submission: a `standard` result not retrieved by then fails. Cloro bills in credits, not USD, so its results carry `cost.reported: null`; the credits charged stay in the stored evidence, together with extras such as ChatGPT brand entities and search queries.
+
+SerpBase retrieves only `google-ai-mode`, in one synchronous call with no `priority` option, and takes optional `gl` and `hl` locale options. It reads `SERPBASE_API_KEY`. Each answer costs 3 credits, about $0.001 at SerpBase's prepaid rates; set your `creditUsd` rate to see a USD estimate. Its results carry the answer's Markdown and the pages it cites, `cost.reported: null`, and the credits in the evidence. A short answer may cite no pages.
 
 Multiple engines can use the same service. Their results use `observation: surface`, distinct from research API output. Retrieved observations may differ from a user's account, location, or subscription.
 

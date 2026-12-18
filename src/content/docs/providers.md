@@ -4,12 +4,13 @@ description: Research sources, quick/deep variants, AI answer engines, and avail
 order: 5
 ---
 
-The shared catalog has 17 research sources and six AI answer engines chosen by name. The website grid and counts read pinned `librarium-spec/sources.json`; `librarium sources --json` reports what your installation can actually use.
+The shared catalog has 18 research sources and seven AI answer engines chosen by name. The website grid and counts read pinned `librarium-spec/sources.json`; `librarium sources --json` reports what your installation can actually use.
 
 ## Research sources
 
 | Source | Quick | Deep | Options |
 | --- | --- | --- | --- |
+| `bing` | Search results via Cloro | — | — |
 | `brave` | Answers or search | — | `results` |
 | `claude` | Chat with web search | — | `model` |
 | `exa` | Search | Research | — |
@@ -34,7 +35,7 @@ Every source has at most one selected quick and deep variant. Variant and option
 
 ## AI answer engines
 
-ChatGPT (`chatgpt`), Gemini (`gemini-app`), Google AI Mode (`google-ai-mode`), Google AI Overview (`google-ai-overview`), Copilot (`copilot`), and Bing AI Mode (`bing-ai-mode`) return observations of consumer AI answers. Choose them by name in `only`, directly or through a saved group. They support quick research.
+ChatGPT (`chatgpt`), Gemini (`gemini-app`), Google AI Mode (`google-ai-mode`), Google AI Overview (`google-ai-overview`), Copilot (`copilot`), Bing AI Mode (`bing-ai-mode`), and Meta AI (`meta-ai`) return observations of consumer AI answers. Choose them by name in `only`, directly or through a saved group. They support quick research.
 
 Configure the retrieval service separately from the engine name. SearchAPI is the default and is unchanged.
 
@@ -46,10 +47,15 @@ Configure the retrieval service separately from the engine name. SearchAPI is th
 | `google-ai-overview` | ✓ | — | ✓ |
 | `copilot` | ✓ | — | — |
 | `bing-ai-mode` | — | — | ✓ |
+| `meta-ai` | — | — | ✓ |
 
-An engine the configured service cannot retrieve is skipped with `no_collector`. `bing-ai-mode` is Bing's AI answer page (bing.com/copilotsearch), a different product from Copilot, and only Cloro retrieves it. The PHP package can also use the Firecrawl browser adapter.
+An engine the configured service cannot retrieve is skipped with `no_collector`. `bing-ai-mode` is Bing's AI answer page (bing.com/copilotsearch), a different product from Copilot. Only Cloro retrieves `bing-ai-mode` and `meta-ai`. The `bing` research source returns Bing web results through Cloro, reads `CLORO_API_KEY`, and makes one synchronous call. The PHP package can also use the Firecrawl browser adapter.
 
-DataForSEO and Cloro take a `priority` engine option: `standard` (default) submits a queued provider task that the Run finishes later, even at quick depth; `live` makes one synchronous call. Cloro observes each answer in a logged-out browser session, so it reports no model choice, and it deletes finished tasks 24 hours after submission: a `standard` result not retrieved by then fails. Cloro bills in credits, not USD, so its results carry `cost.reported: null`; the credits charged stay in the stored evidence, together with extras such as ChatGPT brand entities and search queries.
+DataForSEO and Cloro take a `priority` engine option: `standard` (default) submits a queued provider task that the Run finishes later, even at quick depth; `live` makes one synchronous call. Cloro observes each answer in a logged-out browser session, so it reports no model choice, and it deletes finished tasks 24 hours after submission: a `standard` result not retrieved by then fails. Cloro bills in credits, not USD, so its results carry `cost.reported: null`; the credits charged stay in the stored evidence, together with extras such as ChatGPT brand entities.
+
+Cloro's `chatgpt`, `gemini-app`, `bing-ai-mode`, and `meta-ai` accept a `state` option, a two-letter US state code that requires `country: "US"`. A `standard` task asks Cloro to deliver within the request timeout (1 to 1,440 minutes), and a task Cloro drops at that deadline fails as a timeout. When an engine declines to answer a prompt, Cloro returns `PROMPT_REFUSED` and Librarium reports a non-retryable `invalid_request` error, so rephrase the prompt instead of retrying.
+
+When ChatGPT or Meta AI reports web search queries, the result carries them as `search_queries`. If the field is absent, no web queries were reported; the engine may still have searched. Meta AI's local place lookups (`mapSearchQueries`) are excluded, so an answer based only on those lookups has no `search_queries`.
 
 Multiple engines can use the same service. Their results use `observation: surface`, distinct from research API output. Retrieved observations may differ from a user's account, location, or subscription.
 
